@@ -6,7 +6,7 @@ import org.springframework.jdbc.datasource.init.ScriptUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
-@Component
+@Component @org.springframework.core.annotation.Order(1)
 @RequiredArgsConstructor
 public class DatabaseInitializer implements ApplicationRunner {
     private final JdbcTemplate jdbc;
