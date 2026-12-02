@@ -29,3 +29,7 @@ Thumbs.db
 
 # Internal work-order (not a deliverable)
 agent.md
+
+.tmp_report/
+logs/
+target/
