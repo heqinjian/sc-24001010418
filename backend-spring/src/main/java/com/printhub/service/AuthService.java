@@ -38,10 +38,9 @@ public class AuthService {
         users.insert(user);
         return users.selectById(user.getId());
     }
-    @Transactional public Object register(Map<String,Object> body) {
-        if (!(body.get("username") instanceof String name) || !name.matches("[A-Za-z0-9_]{3,20}")) throw BizException.invalid("用户名需为 3-20 位字母、数字或下划线");
-        if (!(body.get("password") instanceof String password) || password.length()<6 || password.length()>64) throw BizException.invalid("密码长度需为 6-64 位");
-        try { return session(create(name,password,"user")); }
+    @Transactional public Object register(com.printhub.dto.RegisterDTO body) {
+        if (body==null) throw BizException.invalid("用户名需为 3-20 位字母、数字或下划线");
+        try { return session(create((String)body.username(),(String)body.password(),"user")); }
         catch(DuplicateKeyException e) { throw new BizException(409,"CONFLICT","用户名已被注册"); }
     }
     public Object login(Map<String,Object> body) {

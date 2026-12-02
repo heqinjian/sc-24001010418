@@ -17,6 +17,10 @@ public class GlobalExceptionHandler {
     ResponseEntity<?> missing(HttpServletRequest req) {
         return business(BizException.missing("Not found: "+req.getMethod()+" "+req.getRequestURI()));
     }
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    ResponseEntity<?> invalid(org.springframework.web.bind.MethodArgumentNotValidException e) {
+        return business(BizException.invalid(e.getBindingResult().getAllErrors().get(0).getDefaultMessage()));
+    }
     @ExceptionHandler(Exception.class)
     ResponseEntity<?> unexpected(Exception e) {
         log.error("系统异常",e);

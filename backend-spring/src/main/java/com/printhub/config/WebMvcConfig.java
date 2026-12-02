@@ -11,7 +11,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
         this.jwt=jwt;
         this.origin=origin;
     }
-    @Override public void addInterceptors(InterceptorRegistry registry) { registry.addInterceptor(jwt); }
+    @Override public void addInterceptors(InterceptorRegistry registry) { registry.addInterceptor(new com.printhub.interceptor.LoggingInterceptor()); registry.addInterceptor(jwt); }
     @Override public void configurePathMatch(PathMatchConfigurer config) { config.setUseTrailingSlashMatch(true); }
     @Override public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**").allowedOrigins(origin).allowedMethods("GET","POST","PUT","PATCH","DELETE","OPTIONS")
