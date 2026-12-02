@@ -4,7 +4,7 @@ server:
     context-path: /api
 spring:
   datasource:
-    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/printhub_db?createDatabaseIfNotExist=true&connectionTimeZone=Asia/Shanghai&forceConnectionTimeZoneToSession=true&allowPublicKeyRetrieval=true}
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/printhub_db?createDatabaseIfNotExist=true&connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&allowPublicKeyRetrieval=true}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
   jackson:
