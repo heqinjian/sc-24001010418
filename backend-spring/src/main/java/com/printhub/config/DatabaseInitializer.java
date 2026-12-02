@@ -13,9 +13,9 @@ public class DatabaseInitializer implements ApplicationRunner {
     @Override @Transactional
     public void run(ApplicationArguments args) {
         jdbc.execute((ConnectionCallback<Void>) connection -> {
-            ScriptUtils.executeSqlScript(connection,new ClassPathResource("db/init.sql"));
+            ScriptUtils.executeSqlScript(connection,new org.springframework.core.io.support.EncodedResource(new ClassPathResource("db/init.sql"), java.nio.charset.StandardCharsets.UTF_8));
             if (jdbc.queryForObject("SELECT COUNT(*) FROM categories FOR UPDATE",Long.class)==0) {
-                ScriptUtils.executeSqlScript(connection,new ClassPathResource("db/seed.sql"));
+                ScriptUtils.executeSqlScript(connection,new org.springframework.core.io.support.EncodedResource(new ClassPathResource("db/seed.sql"), java.nio.charset.StandardCharsets.UTF_8));
             }
             return null;
         });
