@@ -141,3 +141,9 @@
 允许值：`pending / paid / shipped / completed / cancelled`。
 成功 `200` 返回更新后的订单。
 失败：非法状态 `400`；未登录 `401`；非管理员 `403`；订单不存在 `404`。
+
+## Spring Boot 实现说明
+
+后端在 3000 端口提供 /api。Swagger UI 路径为 /api/swagger-ui/index.html，OpenAPI 文档路径为 /api/v3/api-docs。业务金额继续返回 JSON 数字。商品及订单查询使用 snake_case，分页的 pageSize 以及下单成功的 orderId、orderNo、totalAmount 保持原有拼写。下单明细输入仍为 items[].productId。
+
+商品 PUT 使用原值补齐缺省或 null 字段。商品详情可查看已下架商品。商品新增时分类不存在返回 400「分类不存在」，更新时该情况遵循旧实现的外键异常处理，返回 500「Internal server error」。
