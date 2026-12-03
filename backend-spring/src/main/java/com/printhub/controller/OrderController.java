@@ -18,12 +18,4 @@ public class OrderController {
     @io.swagger.v3.oas.annotations.Operation(summary="查询订单详情",security=@io.swagger.v3.oas.annotations.security.SecurityRequirement(name="Authorization"))
     @GetMapping("/orders/{id}")
     public ApiResponse<?> detail(@PathVariable String id) { return ApiResponse.ok(orders.detail(id)); }
-    @io.swagger.v3.oas.annotations.Operation(summary="查询全部订单",security=@io.swagger.v3.oas.annotations.security.SecurityRequirement(name="Authorization"))
-    @GetMapping("/admin/orders")
-    public ApiResponse<?> all() { return ApiResponse.ok(orders.all()); }
-    @io.swagger.v3.oas.annotations.Operation(summary="更新订单状态",security=@io.swagger.v3.oas.annotations.security.SecurityRequirement(name="Authorization"))
-    @PatchMapping("/admin/orders/{id}/status")
-    public ApiResponse<?> status(@PathVariable String id,@RequestBody(required=false) Map<String,Object> body) {
-        return ApiResponse.ok("订单状态已更新",orders.status(id,body==null?null:body.get("status")));
-    }
 }

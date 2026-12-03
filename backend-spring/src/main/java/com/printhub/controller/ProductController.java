@@ -14,7 +14,4 @@ public class ProductController {
     @io.swagger.v3.oas.annotations.Operation(summary="查询商品详情")
     @GetMapping("/products/{id}")
     public ApiResponse<?> detail(@PathVariable String id) { return ApiResponse.ok(catalog.detail(id)); }
-    @io.swagger.v3.oas.annotations.Operation(summary="查询分类和在售数量")
-    @GetMapping("/categories")
-    public ApiResponse<?> categories() { return ApiResponse.ok(catalog.categories()); }
 }
