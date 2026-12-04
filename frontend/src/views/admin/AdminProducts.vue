@@ -77,9 +77,9 @@ const form = reactive({ name: '', category_id: 1, price: 0, stock: 0, descriptio
 async function load() {
   loading.value = true
   try {
-    // admin needs all products incl off-shelf: request large page
+    // 前台列表接口只返回在售商品且不含 status 字段，这里补默认值避免误显示"已下架"
     const body = await productApi.list({ pageSize: 50 })
-    products.value = body.data.items
+    products.value = body.data.items.map((p) => ({ ...p, status: p.status || 'on_sale' }))
   } catch (e) {
     error.value = e.message
   } finally {
